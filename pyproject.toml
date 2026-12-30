@@ -5,7 +5,7 @@ description = "Find the best face frame in videos using independent plugins."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "opencv-python-headless>=4.10",
+    "mediapipe>=0.10.21",
 ]
 
 [project.scripts]

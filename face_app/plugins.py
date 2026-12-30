@@ -1,18 +1,8 @@
-from abc import ABC, abstractmethod
-
 from .models import DetectionResult, VideoSource
-
-
-class PluginNotImplementedError(Exception):
-    """Raised by a registered plugin until its detector is implemented."""
-
-
-class FaceDetectionPlugin(ABC):
-    name: str
-
-    @abstractmethod
-    def detect(self, video: VideoSource) -> DetectionResult:
-        """Return the chosen frame and its position in the video."""
+from .plugin_interface import (
+    FaceDetectionPlugin,
+    PluginNotImplementedError,
+)
 
 
 class UnimplementedPlugin(FaceDetectionPlugin):
@@ -20,10 +10,6 @@ class UnimplementedPlugin(FaceDetectionPlugin):
         raise PluginNotImplementedError(
             f"The {self.name} plugin is registered but has not been implemented."
         )
-
-
-class MediaPipePlugin(UnimplementedPlugin):
-    name = "mediapipe"
 
 
 class OpenCVPlugin(UnimplementedPlugin):
@@ -46,14 +32,20 @@ class PyFeatPlugin(UnimplementedPlugin):
     name = "pyfeat"
 
 
-PLUGIN_TYPES: tuple[type[FaceDetectionPlugin], ...] = (
-    MediaPipePlugin,
-    OpenCVPlugin,
-    InsightFacePlugin,
-    UniFacePlugin,
-    DeepFacePlugin,
-    PyFeatPlugin,
-)
+def _plugin_types() -> tuple[type[FaceDetectionPlugin], ...]:
+    from .mediapipe_plugin import MediaPipePlugin
+
+    return (
+        MediaPipePlugin,
+        OpenCVPlugin,
+        InsightFacePlugin,
+        UniFacePlugin,
+        DeepFacePlugin,
+        PyFeatPlugin,
+    )
+
+
+PLUGIN_TYPES = _plugin_types()
 
 
 def create_plugins(names: list[str] | None = None) -> list[FaceDetectionPlugin]:

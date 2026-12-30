@@ -18,10 +18,19 @@ Video paths may be mixed with folders, which are scanned recursively. Without
 plugin flags, every registered plugin is selected. Successful results are saved
 next to their source video as `<video>_<plugin>_HH:MM:SS.jpg`.
 
-The six plugins are currently registered placeholders and do not perform face
-detection yet; each reports that it is unimplemented. OpenCV is used only for
-shared sequential video decoding and JPEG writing. The `opencv` detector itself
-is a separate plugin and remains unimplemented.
+The `mediapipe` plugin uses MediaPipe Tasks Face Landmarker, which combines face
+detection and a 3D facial landmark mesh. It scans frames sequentially, then
+scores face size, sharpness, head pose, and landmark coverage; faces that are
+clipped, too small/large, blurry, or substantially turned away are rejected.
+The highest-scoring frame is retained and returned. The first run downloads the
+Face Landmarker model into `~/.cache/face/models`; no model is stored in the
+repository. To use a pre-downloaded model or avoid the default model download,
+set `FACE_MEDIAPIPE_MODEL=/path/to/face_landmarker.task`. OpenCV is used for
+shared video decoding, image analysis, and JPEG writing.
+
+The other five plugins (`opencv`, `insightface`, `uniface`, `deepface`, and
+`pyfeat`) remain registered placeholders and report that they are unimplemented.
+The `opencv` detector is separate from OpenCV's shared video I/O.
 
 ## Adding a plugin
 
