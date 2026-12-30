@@ -9,6 +9,7 @@ dependencies = [
     "mediapipe>=0.10.21",
     "onnxruntime>=1.17,<2",
     "opencv-contrib-python>=4.10,<6",
+    "uniface>=4.7,<5",
 ]
 
 [project.scripts]

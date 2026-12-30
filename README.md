@@ -44,8 +44,17 @@ non-commercial research use only, which matches this project's intended use.
 Do not use or redistribute the weights outside their
 [license terms](https://github.com/deepinsight/insightface/tree/master/model_zoo).
 
-The remaining plugins (`uniface`, `deepface`, and `pyfeat`) are registered
-placeholders and report that they are unimplemented.
+The `uniface` plugin combines the SCRFD 500M detector with the eDifFIQA-T face
+quality estimator. It ranks detected faces by learned quality, size,
+five-point frontal alignment, sharpness, and movement. Model files are cached
+under `~/.cache/face/uniface`; set `FACE_UNIFACE_MODEL_ROOT` to change the cache
+location. SCRFD weights are restricted to non-commercial research use, which
+matches this project's intended use; eDifFIQA weights are MIT-licensed. Review
+UniFace's [model license attribution](https://github.com/yakhyo/uniface/blob/main/docs/license-attribution.md)
+before use.
+
+The remaining plugins (`deepface` and `pyfeat`) are registered placeholders
+and report that they are unimplemented.
 
 ## Adding a plugin
 

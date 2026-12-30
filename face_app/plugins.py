@@ -12,10 +12,6 @@ class UnimplementedPlugin(FaceDetectionPlugin):
         )
 
 
-class UniFacePlugin(UnimplementedPlugin):
-    name = "uniface"
-
-
 class DeepFacePlugin(UnimplementedPlugin):
     name = "deepface"
 
@@ -28,6 +24,7 @@ def _plugin_types() -> tuple[type[FaceDetectionPlugin], ...]:
     from .insightface_plugin import InsightFacePlugin
     from .mediapipe_plugin import MediaPipePlugin
     from .opencv_plugin import OpenCVPlugin
+    from .uniface_plugin import UniFacePlugin
 
     return (
         MediaPipePlugin,
