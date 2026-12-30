@@ -12,10 +12,6 @@ class UnimplementedPlugin(FaceDetectionPlugin):
         )
 
 
-class OpenCVPlugin(UnimplementedPlugin):
-    name = "opencv"
-
-
 class InsightFacePlugin(UnimplementedPlugin):
     name = "insightface"
 
@@ -34,6 +30,7 @@ class PyFeatPlugin(UnimplementedPlugin):
 
 def _plugin_types() -> tuple[type[FaceDetectionPlugin], ...]:
     from .mediapipe_plugin import MediaPipePlugin
+    from .opencv_plugin import OpenCVPlugin
 
     return (
         MediaPipePlugin,

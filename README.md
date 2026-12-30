@@ -28,9 +28,14 @@ repository. To use a pre-downloaded model or avoid the default model download,
 set `FACE_MEDIAPIPE_MODEL=/path/to/face_landmarker.task`. OpenCV is used for
 shared video decoding, image analysis, and JPEG writing.
 
-The other five plugins (`opencv`, `insightface`, `uniface`, `deepface`, and
-`pyfeat`) remain registered placeholders and report that they are unimplemented.
-The `opencv` detector is separate from OpenCV's shared video I/O.
+The `opencv` plugin uses OpenCV's YuNet `FaceDetectorYN` and its five facial
+landmarks to score face size, frontal alignment, and crop sharpness, with a
+small penalty for face movement between adjacent frames. Its model is cached
+under `~/.cache/face/models`; set `FACE_OPENCV_MODEL=/path/to/model.onnx` to
+provide a local model. The OpenCV detector is distinct from shared video I/O.
+
+The remaining plugins (`insightface`, `uniface`, `deepface`, and `pyfeat`) are
+registered placeholders and report that they are unimplemented.
 
 ## Adding a plugin
 
