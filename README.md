@@ -34,8 +34,18 @@ small penalty for face movement between adjacent frames. Its model is cached
 under `~/.cache/face/models`; set `FACE_OPENCV_MODEL=/path/to/model.onnx` to
 provide a local model. The OpenCV detector is distinct from shared video I/O.
 
-The remaining plugins (`insightface`, `uniface`, `deepface`, and `pyfeat`) are
-registered placeholders and report that they are unimplemented.
+The `insightface` plugin uses the SCRFD detector and five facial landmarks
+from the lighter `buffalo_sc` model pack. It loads only the detection module, then
+scores face size, frontal alignment, sharpness, and movement like the YuNet
+plugin. The model pack is downloaded by InsightFace and cached under
+`~/.cache/face/insightface`; set `FACE_INSIGHTFACE_MODEL_ROOT` to change the
+cache location. InsightFace's pretrained model weights are licensed for
+non-commercial research use only, which matches this project's intended use.
+Do not use or redistribute the weights outside their
+[license terms](https://github.com/deepinsight/insightface/tree/master/model_zoo).
+
+The remaining plugins (`uniface`, `deepface`, and `pyfeat`) are registered
+placeholders and report that they are unimplemented.
 
 ## Adding a plugin
 
