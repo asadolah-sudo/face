@@ -2,7 +2,8 @@ from pathlib import Path
 from typing import TextIO
 
 from .models import DetectionResult, VideoSource
-from .plugins import FaceDetectionPlugin, PluginNotImplementedError
+from .plugin_interface import PluginExecutionError
+from .plugins import FaceDetectionPlugin
 from .video import VideoReadError, write_frame
 
 VIDEO_EXTENSIONS = frozenset(
@@ -71,7 +72,7 @@ def process_videos(
                     f"at {timestamp_label(result.timestamp_ms)} -> {destination}",
                     file=stdout,
                 )
-            except PluginNotImplementedError as error:
+            except PluginExecutionError as error:
                 failures += 1
                 print(f"{video_path}: {error}", file=stderr)
             except VideoReadError as error:
