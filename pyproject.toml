@@ -1,0 +1,15 @@
+[project]
+name = "face-thumbnail"
+version = "0.1.0"
+description = "Find the best face frame in videos using independent plugins."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "opencv-python-headless>=4.10",
+]
+
+[project.scripts]
+face = "face_app.cli:main"
+
+[tool.ruff]
+line-length = 100
