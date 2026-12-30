@@ -64,8 +64,16 @@ weights for non-commercial research; review the
 [DeepFace model and backend terms](https://github.com/serengil/deepface) before
 use.
 
-The `pyfeat` plugin remains a registered placeholder and reports that it is
-unimplemented.
+The `pyfeat` plugin uses Py-Feat's RetinaFace detector and MobileFaceNet
+landmarks, with its AU, emotion, identity, and gaze heads disabled. It ranks
+faces by size, landmark-based frontal alignment, crop sharpness, detector
+confidence, and movement. Landmark geometry estimates head orientation, not
+eye gaze. Py-Feat downloads its model files into its package resources
+directory. The software is MIT-licensed, but pretrained weights and their
+training data have separate restrictions and unresolved redistribution terms;
+this plugin is intended only for non-commercial research. Review Py-Feat's
+[dataset provenance and permission register](https://github.com/cosanlab/py-feat/blob/main/LICENSES/DATASETS.md)
+before use.
 
 ## Adding a plugin
 

@@ -10,6 +10,8 @@ dependencies = [
     "mediapipe>=0.10.21",
     "onnxruntime>=1.17,<2",
     "opencv-contrib-python>=4.10,<6",
+    "py-feat>=2.1.5,<3",
+    "torch>=2.5",
     "uniface>=4.7,<5",
 ]
 

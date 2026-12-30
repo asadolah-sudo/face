@@ -1,8 +1,5 @@
 from .models import DetectionResult, VideoSource
-from .plugin_interface import (
-    FaceDetectionPlugin,
-    PluginNotImplementedError,
-)
+from .plugin_interface import FaceDetectionPlugin, PluginNotImplementedError
 
 
 class UnimplementedPlugin(FaceDetectionPlugin):
@@ -12,15 +9,12 @@ class UnimplementedPlugin(FaceDetectionPlugin):
         )
 
 
-class PyFeatPlugin(UnimplementedPlugin):
-    name = "pyfeat"
-
-
 def _plugin_types() -> tuple[type[FaceDetectionPlugin], ...]:
+    from .deepface_plugin import DeepFacePlugin
     from .insightface_plugin import InsightFacePlugin
     from .mediapipe_plugin import MediaPipePlugin
     from .opencv_plugin import OpenCVPlugin
-    from .deepface_plugin import DeepFacePlugin
+    from .pyfeat_plugin import PyFeatPlugin
     from .uniface_plugin import UniFacePlugin
 
     return (
