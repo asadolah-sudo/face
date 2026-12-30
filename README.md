@@ -53,8 +53,19 @@ matches this project's intended use; eDifFIQA weights are MIT-licensed. Review
 UniFace's [model license attribution](https://github.com/yakhyo/uniface/blob/main/docs/license-attribution.md)
 before use.
 
-The remaining plugins (`deepface` and `pyfeat`) are registered placeholders
-and report that they are unimplemented.
+The `deepface` plugin uses DeepFace's RetinaFace detector through its ONNX
+Runtime backend, then ranks faces by size, five-point frontal alignment,
+sharpness, detector confidence, and movement. DeepFace has no dedicated
+thumbnail-quality model, so quality is determined from those metrics. Model
+weights are cached under `~/.deepface/weights`; set `FACE_DEEPFACE_HOME` to
+change the DeepFace home directory. DeepFace's code is MIT-licensed, but
+pretrained model weights have separate terms. This project uses the detector
+weights for non-commercial research; review the
+[DeepFace model and backend terms](https://github.com/serengil/deepface) before
+use.
+
+The `pyfeat` plugin remains a registered placeholder and reports that it is
+unimplemented.
 
 ## Adding a plugin
 
